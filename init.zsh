@@ -77,6 +77,24 @@ p6df::modules::ruby::home::symlinks() {
 ######################################################################
 #<
 #
+# Function: p6df::modules::ruby::external::brews()
+#
+#>
+######################################################################
+p6df::modules::ruby::external::brews() {
+
+  # ruby-build deps; ruby < 3.4 does not build against openssl@4
+  p6df::core::homebrew::cli::brew::install openssl@3
+  p6df::core::homebrew::cli::brew::install readline
+  p6df::core::homebrew::cli::brew::install libyaml
+  p6df::core::homebrew::cli::brew::install gmp
+
+  p6_return_void
+}
+
+######################################################################
+#<
+#
 # Function: p6df::modules::ruby::langs()
 #
 #  Environment:	 P6_DFZ_SRC_DIR
@@ -119,6 +137,12 @@ p6df::modules::ruby::langs() {
   gem install sorbet-runtime
   gem install stackprof
   gem install tapioca
+
+  # versions pinned by .ruby-version in bid-ops-development, arkestro-kubernetes-manifests, p6m7g8
+  local ver
+  for ver in 3.2.2 3.3.6 3.4.2; do
+    rbenv install -s "$ver"
+  done
 
   rbenv rehash
 

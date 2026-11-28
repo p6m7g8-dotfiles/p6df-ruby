@@ -46,6 +46,7 @@ TODO: Add a short summary of this module.
     - _dir
 - `p6df::modules::ruby::deps()`
 - `p6df::modules::ruby::home::symlinks()`
+- `p6df::modules::ruby::external::brews()`
 - `p6df::modules::ruby::langmgr::init()`
 - `p6df::modules::ruby::langs()`
 - `p6df::modules::ruby::vscodes()`
