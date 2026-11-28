@@ -106,12 +106,13 @@ p6df::modules::ruby::langs() {
   p6_run_dir "$P6_DFZ_SRC_DIR/rbenv/ruby-build" p6_git_cli_pull_rebase_autostash_ff_only
   p6_run_dir "$P6_DFZ_SRC_DIR/jf/rbenv-gemset" p6_git_cli_pull_rebase_autostash_ff_only
 
-  # nuke the old one
-  local previous=$(p6df::modules::ruby::rbenv::latest::installed)
-  rbenv uninstall -f "$previous"
-
   # get the shiny one
   local latest=$(p6df::modules::ruby::rbenv::latest)
+  # nuke the old one
+  local previous=$(p6df::modules::ruby::rbenv::latest::installed)
+  if [[ -n "$previous" && "$previous" != "$latest" ]]; then
+    rbenv uninstall -f "$previous"
+  fi
   rbenv install "$latest"
   rbenv global "$latest"
   rbenv rehash
